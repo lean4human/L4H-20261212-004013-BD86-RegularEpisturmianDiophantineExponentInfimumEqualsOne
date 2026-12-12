@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004013-BD86-RegularEpisturmianDiophantineExponentInfimumEqualsOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d>2$, let $X_d$ be the set of all regular episturmian words of period $d$ and set\n\\[\nB(d)=\\{\\operatorname{dio}(t):t\\in X_d\\}.\n\\]\nIs it true that $\\inf B(d)=1$ for every integer $d>2$?",
+          "title": "Is the infimum of Diophantine exponents of regular episturmian words equal to one for each fixed period greater than two?",
+          "value": "At every fixed period greater than two, the infimum of the Diophantine exponents is at least one plus the reciprocal of one less than the period. This gives a negative answer to the third part of Question Eight dot Six for each such period."
+        },
+        "zh": {
+          "statement": "对每个整数 $d>2$，令 $X_d$ 为所有周期为 $d$ 的规则上斯图姆词组成的集合，并令\n\\[\nB(d)=\\{\\operatorname{dio}(t):t\\in X_d\\}.\n\\]\n是否对每个整数 $d>2$ 都有 $\\inf B(d)=1$？",
+          "title": "每个大于二的固定周期下，规则上斯图姆词的丢番图指数下确界是否为一？",
+          "value": "对每个大于二的固定周期，丢番图指数的下确界至少为一加上周期减一的倒数。因此，问题八点六第三问的答案对每个这样的周期均为否。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Eight, page forty-six of the third arXiv version, the third part of Question Eight dot Six.",
+        "path": "README.md",
+        "prior_credit": "Jarkko Peltomäki posed the question on page forty-six. The negative answer follows by combining Yann Bugeaud and Dong Han Kim's Lemma Ten dot Three, restated as Proposition Six dot One on page thirty, with X. Droubay, J. Justin and G. Pirillo's factor count from Theorem Seven, cited on page forty-four in the proof of Theorem Seven dot Five. By Section One dot Two on page two, the initial nonrepetitive complexity is at most the total number of distinct factors of the given length. That count is one plus the length multiplied by one less than the period. The ratio of the length to that count tends to the reciprocal of one less than the period, so the exponent formula yields the same positive gap above one for every word of the fixed period. Taking the infimum gives the negative answer for every period greater than two.",
+        "revision": "f164dcc6d33f1d1c98be17af346fc346c0dd6936",
+        "sha256": "2a82b702d0260ebba584ce19e07e2f8fecc6170016d5e6fc2f7d2e07559ec2ed"
+      },
+      "state": "preparing",
+      "target_digest": "e45cd683540c83f4297ff9ead0a2b4ac2990e864bacc940e54d6eb47ec1f6872"
+    }
+  }
 }
