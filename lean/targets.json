@@ -24,6 +24,30 @@
           "value": "对每个大于二的固定周期，丢番图指数的下确界至少为一加上周期减一的倒数。因此，问题八点六第三问的答案对每个这样的周期均为否。"
         }
       },
+      "review": {
+        "boundary_cases": "d=3 起纳入，d≤2 排除。空前导和空余前缀允许，基本重复块必须非空，允许 e=1 和无穷指数以及非标准同语言词。",
+        "correspondence": {
+          "conclusion": "对每个 d>2 询问 inf B(d)=1。目标用扩展非负实数 sInf 表达原问的肯定方向。书面资料推出 inf B(d)≥1+1/(d−1)>1。",
+          "correspondence": "冻结 README 的英文和中文题名与当前管理登记相同，两语题面均询问相同等式。Lean 的 isRegular、dio、sInf 顺次对应文献的 X_d、Diophantine 指数与 B(d) 的下确界。",
+          "definitions": "第 7 页定义 3.4 的正段长循环，第 4–5 页的回文闭包及因子语言，与第 3 页定义 1.1、第 4 页分数幂一起固定 X_d 和 B(d)。",
+          "hypotheses": "周期 d>2。每个周期包含全部正段长循环指令词和相应同语言无限词，允许部分商任意、字母循环作重标、指数取正无穷。",
+          "reviewer": "site-review-EUdgrlnwKhylpTLDTtchYiX6Zt3opXSLGp_xUxWAaAw",
+          "scope": "仅录入作者独立提出的 Q8.6 第三问，完整覆盖所有固定 d>2。前两问的 K(d) 不进入目标或书面否证，精确下确界也不是本问索取的结论。",
+          "source_statement": "Jarkko Peltomäki，arXiv:2103.08351v3，第 46 页第 8 节 Question 8.6 第三问原句 “Is it true that inf B(d) = 1 when d > 2?” 同页定义 X_d 为周期 d 的全部规则上斯图姆词，B(d) 为其 Diophantine 指数集。"
+        },
+        "dependencies": "依赖第 3 页定义 1.1、第 4–5 页第 2–3 节和第 7 页定义 3.4。书面否证使用第 2 页第 1.2 节、第 30 页命题 6.1 和第 44 页定理 7.5 证明中的因子计数。",
+        "domains": "d 为大于二的自然数，等价于该范围内的整数。无限词为 ℕ → Fin d，有限因子为列表。指数及下确界取 ENNReal。",
+        "evidence": {
+          "audit_sha256": "f84970810d81831fdfe70bdf3c721190eb6e26de5e8c0677f02b3cb22501aa5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1090c70e3991ea6dbd913694a95b96d6ea7d076ba3690646ff101239fc84b35"
+        },
+        "nonvacuity": "取段长全为一，用嵌套且无界的最短回文闭包构造标准词可给出每个周期的成员。取任何非空长前缀作一个完整重复块即可为 dio 给出阈值一。",
+        "preparer": "site-publication-e55a3ae794d47b5377f90d60ab60f96b7fd7813a",
+        "reviewer": "site-review-EUdgrlnwKhylpTLDTtchYiX6Zt3opXSLGp_xUxWAaAw",
+        "source_sha256": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2",
+        "target_digest": "e45cd683540c83f4297ff9ead0a2b4ac2990e864bacc940e54d6eb47ec1f6872"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "e55a3ae794d47b5377f90d60ab60f96b7fd7813a",
         "sha256": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e45cd683540c83f4297ff9ead0a2b4ac2990e864bacc940e54d6eb47ec1f6872"
     }
   }
