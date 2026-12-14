@@ -23,6 +23,28 @@ For $\Delta=y_1y_2\cdots$, set $u_1$ to the empty word and $u_{k+1}=(u_k y_k)^{(
 
 For an infinite word $t$, $\operatorname{dio}(t)$ is the supremum of the real numbers $\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/|UV|\ge\rho$. Here $U$ is a finite word, $V$ is a nonempty finite word and $e\ge1$. A fractional power $V^e$ is $V^m W$, where $m\ge1$ is an integer, $W$ is a proper prefix of $V$ that may be empty, and $e=m+|W|/|V|$. The supremum may be $+\infty$.
 
+## Source attribution
+
+Authors: Jarkko Peltomäki
+
+Location: Section Eight, page forty-six of the third arXiv version, the third part of Question Eight dot Six.
+
+Jarkko Peltomäki posed the question on page forty-six. The negative answer follows by combining Yann Bugeaud and Dong Han Kim's Lemma Ten dot Three, restated as Proposition Six dot One on page thirty, with X. Droubay, J. Justin and G. Pirillo's factor count from Theorem Seven, cited on page forty-four in the proof of Theorem Seven dot Five. By Section One dot Two on page two, the initial nonrepetitive complexity is at most the total number of distinct factors of the given length. That count is one plus the length multiplied by one less than the period. The ratio of the length to that count tends to the reciprocal of one less than the period, so the exponent formula yields the same positive gap above one for every word of the fixed period. Taking the infimum gives the negative answer for every period greater than two.
+
+Previous manuscript commit: `f164dcc6d33f1d1c98be17af346fc346c0dd6936`
+
+## 中文题名
+
+每个大于二的固定周期下，规则上斯图姆词的丢番图指数下确界是否为一？
+
+## 中文题面
+
+对每个整数 $d>2$，令 $X_d$ 为所有周期为 $d$ 的规则上斯图姆词组成的集合，并令
+\[
+B(d)=\{\operatorname{dio}(t):t\in X_d\}.
+\]
+是否对每个整数 $d>2$ 都有 $\inf B(d)=1$？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
