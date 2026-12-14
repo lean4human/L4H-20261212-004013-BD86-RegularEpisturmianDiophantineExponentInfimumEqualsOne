@@ -31,8 +31,8 @@
         "locator": "Section Eight, page forty-six of the third arXiv version, the third part of Question Eight dot Six.",
         "path": "README.md",
         "prior_credit": "Jarkko Peltomäki posed the question on page forty-six. The negative answer follows by combining Yann Bugeaud and Dong Han Kim's Lemma Ten dot Three, restated as Proposition Six dot One on page thirty, with X. Droubay, J. Justin and G. Pirillo's factor count from Theorem Seven, cited on page forty-four in the proof of Theorem Seven dot Five. By Section One dot Two on page two, the initial nonrepetitive complexity is at most the total number of distinct factors of the given length. That count is one plus the length multiplied by one less than the period. The ratio of the length to that count tends to the reciprocal of one less than the period, so the exponent formula yields the same positive gap above one for every word of the fixed period. Taking the infimum gives the negative answer for every period greater than two.",
-        "revision": "f164dcc6d33f1d1c98be17af346fc346c0dd6936",
-        "sha256": "2a82b702d0260ebba584ce19e07e2f8fecc6170016d5e6fc2f7d2e07559ec2ed"
+        "revision": "e55a3ae794d47b5377f90d60ab60f96b7fd7813a",
+        "sha256": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2"
       },
       "state": "preparing",
       "target_digest": "e45cd683540c83f4297ff9ead0a2b4ac2990e864bacc940e54d6eb47ec1f6872"
