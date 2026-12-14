@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over an alphabet of $d$ distinct letters $x_1,\\ldots,x_d$. A directive word is regular of period $d$ if it is\n\\[\n\\Delta=x_1^{a_1}x_2^{a_2}\\cdots x_d^{a_d}x_1^{a_{d+1}}\\cdots,\n\\qquad a_k\\in\\mathbb Z_{>0}\\quad(k\\ge1).\n\\]",
+      "id": "regular-directive",
+      "lean_fragment": "  let isRegular (d : ℕ) (word : ℕ → Fin d) : Prop :=\n    ∃ (directive : ℕ → Fin d) (runStart : ℕ → ℕ)\n      (cycle : Fin d → Fin d) (central : ℕ → List (Fin d)),\n      Function.Injective cycle ∧\n      runStart 0 = 0 ∧\n      (∀ k : ℕ, runStart k < runStart (k + 1)) ∧\n      (∀ k : ℕ, ∃ j : Fin d, j.val = k % d ∧\n        ∀ i : ℕ, runStart k ≤ i → i < runStart (k + 1) → directive i = cycle j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\Delta=y_1y_2\\cdots$, set $u_1$ to the empty word and $u_{k+1}=(u_k y_k)^{(+)}$, where $w^{(+)}$ is the shortest palindrome with prefix $w$. The limit $c_\\Delta$ is the standard word.",
+      "id": "palindromic-closure",
+      "lean_fragment": "      central 0 = [] ∧\n      (∀ k : ℕ,\n        let next := central k ++ [directive k]\n        (central (k + 1)).reverse = central (k + 1) ∧\n        isPrefix next (central (k + 1)) ∧\n        ∀ palindrome : List (Fin d), palindrome.reverse = palindrome →\n          isPrefix next palindrome → (central (k + 1)).length ≤ palindrome.length) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word $t$ belongs to $X_d$ if it has exactly the same finite contiguous factors as $c_\\Delta$ for some regular directive word of period $d$.",
+      "id": "factor-language",
+      "lean_fragment": "      (∀ block : List (Fin d),\n        (∃ i : ℕ, factor word i block.length = block) ↔\n        (∃ (k : ℕ) (left right : List (Fin d)), central k = left ++ block ++ right))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an infinite word $t$, $\\operatorname{dio}(t)$ is the supremum of the real numbers $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/|UV|\\ge\\rho$. Here $U$ is a finite word, $V$ is a nonempty finite word and $e\\ge1$. A fractional power $V^e$ is $V^m W$, where $m\\ge1$ is an integer, $W$ is a proper prefix of $V$ that may be empty, and $e=m+|W|/|V|$. The supremum may be $+\\infty$.",
+      "id": "diophantine-exponent",
+      "lean_fragment": "  let dio {d : ℕ} (word : ℕ → Fin d) : ENNReal :=\n    sSup {rho : ENNReal | ∀ bound : ℕ, ∃ (start period length : ℕ),\n      bound ≤ length ∧\n      0 < period ∧\n      start + period ≤ length ∧\n      (∀ i : ℕ, start ≤ i → i + period < length → word i = word (i + period)) ∧\n      rho ≤ (length : ENNReal) / ((start + period : ℕ) : ENNReal)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $d>2$, let $X_d$ be the set of all regular episturmian words of period $d$ and set\n\\[\nB(d)=\\{\\operatorname{dio}(t):t\\in X_d\\}.\n\\]\nIs it true that $\\inf B(d)=1$ for every integer $d>2$?",
+      "id": "question-eight-six-third-part",
+      "lean_fragment": "  ∀ d : ℕ, 2 < d →\n    sInf {value : ENNReal | ∃ word : ℕ → Fin d, isRegular d word ∧ value = dio word} = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e55a3ae794d47b5377f90d60ab60f96b7fd7813a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the equality for every eligible period. The cited results give a positive lower gap above one for each fixed period and supply a written disproof.",
+      "credit": "Jarkko Peltomäki posed the question. Proposition 6.1 restates Bugeaud and Kim’s exponent formula, and the proof of Theorem 7.5 cites the factor count of Droubay, Justin and Pirillo.",
+      "motivation": "Question 8.6 asks whether the Diophantine exponents of regular episturmian words can approach one while the directive cycle length is held fixed above two.",
+      "statement": "For each integer $d>2$, let $X_d$ be the set of all regular episturmian words of period $d$ and set\n\\[\nB(d)=\\{\\operatorname{dio}(t):t\\in X_d\\}.\n\\]\nIs it true that $\\inf B(d)=1$ for every integer $d>2$?",
+      "title": "Is the infimum of Diophantine exponents of regular episturmian words equal to one for each fixed period greater than two?"
+    },
+    "zh": {
+      "contribution": "冻结命题表达每个合格固定周期的下确界等式。引文中的结论对同一周期的所有词给出与一的正间隔，书面否证该等式。",
+      "credit": "Jarkko Peltomäki 提出原问。命题 6.1 转述 Bugeaud 与 Kim 的指数公式，定理 7.5 的证明引用 Droubay、Justin 与 Pirillo 的因子计数。",
+      "motivation": "问题八点六的第三问考察周期固定且大于二时，规则上斯图姆词的丢番图指数能否任意逼近一。",
+      "statement": "对每个整数 $d>2$，令 $X_d$ 为所有周期为 $d$ 的规则上斯图姆词组成的集合，并令\n\\[\nB(d)=\\{\\operatorname{dio}(t):t\\in X_d\\}.\n\\]\n是否对每个整数 $d>2$ 都有 $\\inf B(d)=1$？",
+      "title": "每个大于二的固定周期下，规则上斯图姆词的丢番图指数下确界是否为一？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004013-BD86-RegularEpisturmianDiophantineExponentInfimumEqualsOne",
+  "review_scope": {
+    "boundary_cases": "d=3 起纳入，d≤2 排除。空前导和空余前缀允许，基本重复块必须非空，允许 e=1 和无穷指数以及非标准同语言词。",
+    "correspondence": {
+      "conclusion": "对每个 d>2 询问 inf B(d)=1。目标用扩展非负实数 sInf 表达原问的肯定方向。书面资料推出 inf B(d)≥1+1/(d−1)>1。",
+      "correspondence": "冻结 README 的英文和中文题名与当前管理登记相同，两语题面均询问相同等式。Lean 的 isRegular、dio、sInf 顺次对应文献的 X_d、Diophantine 指数与 B(d) 的下确界。",
+      "definitions": "第 7 页定义 3.4 的正段长循环，第 4–5 页的回文闭包及因子语言，与第 3 页定义 1.1、第 4 页分数幂一起固定 X_d 和 B(d)。",
+      "hypotheses": "周期 d>2。每个周期包含全部正段长循环指令词和相应同语言无限词，允许部分商任意、字母循环作重标、指数取正无穷。",
+      "reviewer": "site-review-EUdgrlnwKhylpTLDTtchYiX6Zt3opXSLGp_xUxWAaAw",
+      "scope": "仅录入作者独立提出的 Q8.6 第三问，完整覆盖所有固定 d>2。前两问的 K(d) 不进入目标或书面否证，精确下确界也不是本问索取的结论。",
+      "source_statement": "Jarkko Peltomäki，arXiv:2103.08351v3，第 46 页第 8 节 Question 8.6 第三问原句 “Is it true that inf B(d) = 1 when d > 2?” 同页定义 X_d 为周期 d 的全部规则上斯图姆词，B(d) 为其 Diophantine 指数集。"
+    },
+    "dependencies": "依赖第 3 页定义 1.1、第 4–5 页第 2–3 节和第 7 页定义 3.4。书面否证使用第 2 页第 1.2 节、第 30 页命题 6.1 和第 44 页定理 7.5 证明中的因子计数。",
+    "domains": "d 为大于二的自然数，等价于该范围内的整数。无限词为 ℕ → Fin d，有限因子为列表。指数及下确界取 ENNReal。",
+    "nonvacuity": "取段长全为一，用嵌套且无界的最短回文闭包构造标准词可给出每个周期的成员。取任何非空长前缀作一个完整重复块即可为 dio 给出阈值一。",
+    "preparer": "site-publication-e55a3ae794d47b5377f90d60ab60f96b7fd7813a",
+    "reviewer": "site-review-EUdgrlnwKhylpTLDTtchYiX6Zt3opXSLGp_xUxWAaAw",
+    "source_sha256": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2",
+    "target_digest": "e45cd683540c83f4297ff9ead0a2b4ac2990e864bacc940e54d6eb47ec1f6872"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Eight, page forty-six of the third arXiv version, the third part of Question Eight dot Six.",
+    "path": "README.md",
+    "prior_credit": "Jarkko Peltomäki posed the question on page forty-six. The negative answer follows by combining Yann Bugeaud and Dong Han Kim's Lemma Ten dot Three, restated as Proposition Six dot One on page thirty, with X. Droubay, J. Justin and G. Pirillo's factor count from Theorem Seven, cited on page forty-four in the proof of Theorem Seven dot Five. By Section One dot Two on page two, the initial nonrepetitive complexity is at most the total number of distinct factors of the given length. That count is one plus the length multiplied by one less than the period. The ratio of the length to that count tends to the reciprocal of one less than the period, so the exponent formula yields the same positive gap above one for every word of the fixed period. Taking the infimum gives the negative answer for every period greater than two.",
+    "revision": "e55a3ae794d47b5377f90d60ab60f96b7fd7813a",
+    "sha256": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2"
+  },
+  "source_digest": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2",
+  "sources": {
+    "README.md": {
+      "sha256": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let factor {d : ℕ} (word : ℕ → Fin d) (start length : ℕ) : List (Fin d) :=\n    List.ofFn (fun i : Fin length => word (start + i.val))\n  let isPrefix {d : ℕ} (initial whole : List (Fin d)) : Prop :=\n    ∃ tail : List (Fin d), whole = initial ++ tail\n  let isRegular (d : ℕ) (word : ℕ → Fin d) : Prop :=\n    ∃ (directive : ℕ → Fin d) (runStart : ℕ → ℕ)\n      (cycle : Fin d → Fin d) (central : ℕ → List (Fin d)),\n      Function.Injective cycle ∧\n      runStart 0 = 0 ∧\n      (∀ k : ℕ, runStart k < runStart (k + 1)) ∧\n      (∀ k : ℕ, ∃ j : Fin d, j.val = k % d ∧\n        ∀ i : ℕ, runStart k ≤ i → i < runStart (k + 1) → directive i = cycle j) ∧\n      central 0 = [] ∧\n      (∀ k : ℕ,\n        let next := central k ++ [directive k]\n        (central (k + 1)).reverse = central (k + 1) ∧\n        isPrefix next (central (k + 1)) ∧\n        ∀ palindrome : List (Fin d), palindrome.reverse = palindrome →\n          isPrefix next palindrome → (central (k + 1)).length ≤ palindrome.length) ∧\n      (∀ block : List (Fin d),\n        (∃ i : ℕ, factor word i block.length = block) ↔\n        (∃ (k : ℕ) (left right : List (Fin d)), central k = left ++ block ++ right))\n  let dio {d : ℕ} (word : ℕ → Fin d) : ENNReal :=\n    sSup {rho : ENNReal | ∀ bound : ℕ, ∃ (start period length : ℕ),\n      bound ≤ length ∧\n      0 < period ∧\n      start + period ≤ length ∧\n      (∀ i : ℕ, start ≤ i → i + period < length → word i = word (i + period)) ∧\n      rho ≤ (length : ENNReal) / ((start + period : ℕ) : ENNReal)}\n  ∀ d : ℕ, 2 < d →\n    sInf {value : ENNReal | ∃ word : ℕ → Fin d, isRegular d word ∧ value = dio word} = 1\n",
+    "state": "preparing",
+    "target_digest": "e45cd683540c83f4297ff9ead0a2b4ac2990e864bacc940e54d6eb47ec1f6872"
+  },
+  "target_id": "proposition"
+}
