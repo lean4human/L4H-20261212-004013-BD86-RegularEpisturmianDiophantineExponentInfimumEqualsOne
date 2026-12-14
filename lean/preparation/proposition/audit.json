@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许每段长度为一、段长无界或段长序列非周期。d=2 虽在原定义中容许，却和更小的 d 一起由原问外层条件排除。",
+      "clause": "regular-directive",
+      "conclusion": "相邻段因 d>2 和 cycle 单射而字母不同，段起点无界且覆盖所有位置。去掉游程长度后得到最小周期恰为 d 的循环字。",
+      "definitions": "Fin d 对应 d 个字母。cycle 的单射性对应字母两两不同，有限同基数还给出满射。runStart(k+1)−runStart(k) 对应 a_{k+1}。",
+      "dependencies": "依据原文第 7 页定义 3.4 和式 (2) 的正整数段长。余数有界来自 d>0，单射为置换来自有限字母表同基数。",
+      "hypotheses": "runStart 从零出发且严格递增，恰好给出每段正整数长度。段内所有下标使用 k 除以 d 的余数选出的循环字母。",
+      "nonvacuity": "cycle 可取恒等，runStart(k)=k 并用 k 模 d 定义指令词。对每个合格周期均有这样的见证，任意正段长反向可用累加构造起点。",
+      "quantifiers": "先固定任意自然数 d>2。每个候选词可用自己的指令词、各段起点和字母循环作为见证，段号 k 遍历全部自然数。",
+      "scope_and_credit": "Jarkko Peltomäki 的定义覆盖任意循环次序和任意正段长序列。以 Fin d 重标字母保持相等关系和因子，保留同一类别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首步的前缀是一个字母。每步中心词包含旧词及新添字母，因此长度至少增加一，空初值和无限极限均与原文一致。",
+      "clause": "palindromic-closure",
+      "conclusion": "长度最小并满足回文条件给出唯一的闭包。最短回文长度至多为 next 长度的两倍，故其前缀和镜像后缀共同确定每一位置。",
+      "definitions": "列表反转等于自身刻画回文，isPrefix 以列表拼接刻画前缀。next 正是把一个指令字母接到当前中心词之后。",
+      "dependencies": "依据第 4–5 页第 3 节的递推和极限定义。极限存在源自嵌套前缀且长度趋于无穷，不依赖额外假设。",
+      "hypotheses": "central 0 是空词，下一项必须是有指定前缀的回文，并且长度至多为每个有该前缀的回文的长度。",
+      "nonvacuity": "把 next 与其反转拼接永远得到一个候选回文。最小性可逐步取见证，所得嵌套中心词长度无界并定义唯一无限标准词。",
+      "quantifiers": "对每一位置 k 执行一次闭包，且对所有以 next 为前缀的回文比较长度。Lean 的下标 k=0 对应原文的 u₁ 和 y₁。",
+      "scope_and_credit": "对应 Peltomäki 所用的标准上斯图姆词构造。它为后续语言比较生成标准词，候选词本身仍可为任意同语言无限词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空块可在起点零出现，也可取空中心词作见证。任意正长度和起点均纳入比较，允许候选词与标准词的初始字母不同。",
+      "clause": "factor-language",
+      "conclusion": "双向蕴涵给出语言相等。标准词的任何有限出现都落入某个足够长的中心词，且每个中心词中的出现也留在标准词中。",
+      "definitions": "factor 以 List.ofFn 读取从给定起点开始的一段连续字母。等式 central k = left ++ block ++ right 刻画该块在有限中心词中连续出现。",
+      "dependencies": "依据原文第 4 页的连续因子定义和第 5 页 L_t=L_cΔ 的定义。由前缀无界性将无限标准词的语言化为有限中心词语言之并。",
+      "hypotheses": "中心词必须来自同一正段长循环指令词。回文闭包递推保证它们是嵌套且长度无界的标准词前缀，候选词自始为无限词。",
+      "nonvacuity": "取所构造的标准词本身即可满足双向条件。每个循环字母都出现在某个中心词，故语言相等的词不会落在严格更小的字母表中。",
+      "quantifiers": "对所有有限字母列表比较两种出现方式。左边可为每个因子另选词中起点，右边可另选任一中心词和其左右余词。",
+      "scope_and_credit": "这是原文定义的全部同语言词，未加标准性或截距条件。Peltomäki 的周期类因此包括同一指令词所允许的全部非标准词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "余数零容许 W 为空，start=0 容许 U 为空，单块重复对应 e=1。分母始终正而有限，无界可达阈值的上确界为正无穷。",
+      "clause": "diophantine-exponent",
+      "conclusion": "将重复段长度除以 period 得商 m≥1 和严格小于 period 的余数，恰好对应 VᵐW。扩展非负实数中的除法给出原文长度比。",
+      "definitions": "start 等于 |U|，period 等于非空 V 的长度，length 等于 |UVᵉ|。周期相等式使后缀由首个周期块重复并按总长度截断。",
+      "dependencies": "依据第 3 页定义 1.1 与第 4 页第 2 节的分数幂和周期。由欧几里得除法及位置相等沿周期递推验证两个方向。",
+      "hypotheses": "period>0 且 start+period≤length 强制重复段至少有一个完整块。比较条件 i+period<length 只要求前缀内成对的位置相等。",
+      "nonvacuity": "取任意非空前缀作 V 并令 U 为空、e=1，就能为每个长度界见证比值一。因此略去负实数阈值不影响原定义的上确界。",
+      "quantifiers": "先对候选阈值 ρ 取上确界。每个自然数长度下界都允许另选前导长度、周期长度和总前缀长度，对重复区间内所有合法位置比较字母。",
+      "scope_and_credit": "保留 Peltomäki 原问所用的 dio，允许任意前导和任意非空周期块。所取比值以完整前缀长度为分子，以首个周期结束位置为分母。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=3 是最小纳入的周期且所有更大周期仍在量词内。指数为正无穷的词仍属于集合，其指数也不影响已有的统一有限下界。",
+      "clause": "question-eight-six-third-part",
+      "conclusion": "冻结的是对每个合格 d 有 inf B(d)=1 的肯定命题，两语保留是否成立的问法。对 Lean 命题的否证即可回答这一完整是非问。",
+      "definitions": "集合推导式的见证 word 与 isRegular d word 给出 X_d，value = dio word 给出其指数像 B(d)，sInf 在 ENNReal 上取下确界。",
+      "dependencies": "原问和 B(d) 定义在 arXiv v3 第 46 页。第 2 页的初始非重复复杂度定义、第 30 页命题 6.1 和第 44 页因子计数给出严格下界。",
+      "hypotheses": "约束只有 d>2 和原文的规则条件，无部分商有界、标准性或 K(d) 的条件。正整数范围用自然数表示不漏掉任何合格 d。",
+      "nonvacuity": "每个 d 可令全部段长为一并构造标准词，因此 B(d) 非空。dio 至少为一，原文下确界与所用扩展非负实数的下确界相容。",
+      "quantifiers": "外层 ∀ d : ℕ 与 2<d 对应任意固定整数 d>2。每个 d 的集合内部独立对所有无限词取像，不把不同周期的指数混在一起。",
+      "scope_and_credit": "原提问归 Jarkko Peltomäki。Q8.6 前两问涉及 K(d) 的最小元及最小聚点，第三问只涉及 B(d)，因此独立。书面否证覆盖每个 d>2。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1090c70e3991ea6dbd913694a95b96d6ea7d076ba3690646ff101239fc84b35",
+  "repository": "lean4human/L4H-20261212-004013-BD86-RegularEpisturmianDiophantineExponentInfimumEqualsOne",
+  "reviewer_operation": "site-review-EUdgrlnwKhylpTLDTtchYiX6Zt3opXSLGp_xUxWAaAw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF arXiv:2103.08351v3 的 SHA-256 为 f83785952a4b6ba7960431f3326843844c27e8a9e1a8963c46445a84c435ef58，与原件清单相符。PDF 第 46 页第 8 节完整第三问是 “Is it true that inf B(d) = 1 when d > 2?” 同页先定义 X_d、B(d) 和 K(d)。前两问只涉及 K(d)，当前原题号对应 B(d) 的独立第三问。第 7 页定义 3.4 的循环遍历恰好 d 个字母，使第 44 页的计数 p_t(n)=(d−1)n+1 适用于每个候选词。第 2 页第 1.2 节的初始非重复复杂度定义给出 1≤inrc(t,n)≤p_t(n)（n≥1）。第 30 页命题 6.1 给出 dio(t)=1+limsup n/inrc(t,n)。因此 dio(t)≥1+lim n/((d−1)n+1)=1+1/(d−1)，包括指数为无穷的情形。对固定周期的全部词取下确界仍有这一严格大于一的下界，足以回答每个 d>2 的原问。作者在第 46 页以问题形式提出，否证由同版结果及其直接推论给出。当前 revision 3 的 content.references[0].origin 保存提问人 Jarkko Peltomäki，content.references[4] 的 written-proof 定位第 2、30、44 页并写明推导，content.references[5] 标出因子计数出处。指数公式归 Yann Bugeaud 与 Dong Han Kim 的引理 10.3，计数归 X. Droubay、J. Justin 与 G. Pirillo 的定理 7。written-result 与 proved-in-source 的登记依据是这组同版结果直接覆盖完整否证。旧稿缺失的 README 中文题名现与 changes.zh.title 回执及 content.translations.zh.title 一致，冻结的两语题面也与 current 管理字段完全一致。冻结 README 收录英文定义，中文版定义和出处取同版管理字段。当前双语题面和假设的全部公式逐式与生产原请求及 KaTeX 0.19.1 记录比对，英文题面 6 式、假设 30 式，中文题面 6 式、假设 32 式。原始串和显示模式全部匹配，记录无警告。Lean 对照限于固定源码的数学语义。",
+  "source_digest": "ec1e86a97e0598aa7fb7636aca29771d0bbb89113928f6279c4e3763d742ecb2",
+  "target_id": "proposition"
+}
